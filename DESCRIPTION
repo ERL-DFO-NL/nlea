@@ -24,7 +24,10 @@ LazyData: true
 Imports:
     dplyr,
     ggplot2,
-    rlang
+    rlang,
+    httr,
+    readr,
+    xml2
 Config/roxygen2/version: 8.1.1
 Suggests: 
     rmarkdown,

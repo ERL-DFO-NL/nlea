@@ -61,7 +61,7 @@ for(series_name in unlist(series_map)){
   cat(sprintf("\n## %s\n\n", gsub("_", " ", series_name)))
   
   p <- plot_biomass_faceted(
-    fg_biomass,
+    fg_scaled_biomass,
     series_filter = series_name,
     min_year = 1995,
     campelen_only = TRUE
@@ -79,7 +79,7 @@ The following plot shows the proportional composition of biomass across function
 
 ```{r composition_data_prep}
 # Prepare composition data for all series
-composition_data <- fg_biomass %>%
+composition_data <- fg_scaled_biomass %>%
   dplyr::filter(gear == "Campelen", year >= 1995) %>%
   dplyr::group_by(series, year) %>%
   dplyr::mutate(
