@@ -7,7 +7,7 @@
 plot_series(
   data,
   series = "2J3K_Fall",
-  variable = "sca.bmass",
+  variable = "bmass",
   series_col = "name",
   scales = "free_y",
   ncol = NULL
@@ -19,7 +19,7 @@ plot_series(
 
 \item{series}{Series to plot. Default \code{"2J3K_Fall"}.}
 
-\item{variable}{Variable to plot. Default \code{"sca.bmass"}.}
+\item{variable}{Variable to plot. Default \code{"bmass"}.}
 
 \item{series_col}{Name of the column in \code{data} that holds the series.
 Default \code{"name"}.}
