@@ -1,5 +1,10 @@
-.Rproj.user
+# RStudio user-specific files
+.Rproj.user/
 
-#Don't commit .csv or .xlsx files in data_raw
-*.csv
-data_raw/**/*.xlsx
+# R session history and workspace
+.Rhistory
+.RData
+.Ruserdata
+
+# Temporary files
+*.tmp
