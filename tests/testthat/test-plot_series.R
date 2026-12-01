@@ -9,8 +9,8 @@ make_test_data <- function() {
   )
   grid$gear   <- "Campelen"
   grid$value  <- seq_len(nrow(grid)) / 10
-  grid$ci2.5  <- grid$value * 0.8
-  grid$ci97.5 <- grid$value * 1.2
+  grid$low  <- grid$value * 0.8
+  grid$high <- grid$value * 1.2
   grid
 }
 
