@@ -2,7 +2,6 @@
 
 S3method(plot,nlea_nlci_sub)
 export(plot_biomass_faceted)
-export(plot_series)
 importFrom(dplyr,
   arrange,
   bind_rows,
@@ -32,4 +31,3 @@ importFrom(ggplot2,
   scale_y_continuous,
   theme
 )
-importFrom(rlang,.data)
