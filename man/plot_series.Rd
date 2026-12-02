@@ -7,7 +7,7 @@
 plot_series(
   data,
   series = "2J3K_Fall",
-  variable = "bmass",
+  variable = "sca.bmass",
   series_col = "name",
   scales = "free_y",
   ncol = NULL
@@ -15,11 +15,11 @@ plot_series(
 }
 \arguments{
 \item{data}{A long-format data frame with columns \code{yr}, \code{fg}, \code{variable},
-\code{value}, \code{ci2.5}, \code{ci97.5}, plus the column named in \code{series_col}.}
+\code{value}, \code{low}, \code{high}, plus the column named in \code{series_col}.}
 
 \item{series}{Series to plot. Default \code{"2J3K_Fall"}.}
 
-\item{variable}{Variable to plot. Default \code{"bmass"}.}
+\item{variable}{Variable to plot. Default \code{"sca.bmass"}.}
 
 \item{series_col}{Name of the column in \code{data} that holds the series.
 Default \code{"name"}.}
