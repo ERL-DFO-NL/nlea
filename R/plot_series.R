@@ -4,7 +4,7 @@
 #' group, with a ribbon showing the 95% confidence interval.
 #'
 #' @param data A long-format data frame with columns `yr`, `fg`, `variable`,
-#'   `value`, `ci2.5`, `ci97.5`, plus the column named in `series_col`.
+#'   `value`, `low`, `high`, plus the column named in `series_col`.
 #' @param series Series to plot. Default `"2J3K_Fall"`.
 #' @param variable Variable to plot. Default `"sca.bmass"`.
 #' @param series_col Name of the column in `data` that holds the series.
@@ -29,7 +29,7 @@ plot_series <- function(data,
                         scales     = "free_y",
                         ncol       = NULL) {
 
-  needed  <- c(series_col, "yr", "fg", "variable", "value", "ci2.5", "ci97.5")
+  needed  <- c(series_col, "yr", "fg", "variable", "value", "low", "high")
   missing <- setdiff(needed, names(data))
   if (length(missing) > 0) {
     stop("`data` is missing column(s): ", paste(missing, collapse = ", "),
@@ -50,9 +50,9 @@ plot_series <- function(data,
   p <- ggplot2::ggplot(df, ggplot2::aes(x = .data[["yr"]], y = .data[["value"]]))
 
   # only draw the ribbon if there are CIs for this variable
-  if (any(!is.na(df[["ci2.5"]]) & !is.na(df[["ci97.5"]]))) {
+  if (any(!is.na(df[["low"]]) & !is.na(df[["high"]]))) {
     p <- p + ggplot2::geom_ribbon(
-      ggplot2::aes(ymin = .data[["ci2.5"]], ymax = .data[["ci97.5"]]),
+      ggplot2::aes(ymin = .data[["low"]], ymax = .data[["high"]]),
       alpha = 0.3
     )
   }
