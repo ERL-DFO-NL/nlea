@@ -3,11 +3,10 @@
 #' Creates a stacked column plot showing the proportion of biomass made up by
 #' each functional group over time for one survey series.
 #'
-#' Plots year against a proportial biomass by fg for one series
-#'
-#' @param series
-#' @param data Data frame of composition data with columns `series`, `year`,
-#'   `fg` and `prop`. Defaults to `composition_data`.
+#' @param series_name Character. A single survey series code, e.g. `"2J3K_Fall"`.
+#' @param data Data frame with columns `series`, `year`, `gear`, `fg` and
+#'   `value`. Proportions are calculated within the function. Defaults to
+#'   `fg_scaled_biomass`.
 #' @param colours Named character vector of colours, one per functional group.
 #'   Defaults to `col1`.
 #' @param x_break_by Numeric. Spacing (in years) between x-axis breaks.
@@ -17,18 +16,38 @@
 #' @param legend_position Character. Legend position passed to `theme()`.
 #'   Defaults to `"bottom"`.
 #'
-#' @return a ggplot object.
+#' @return A ggplot object.
+#' @import ggplot2
+#' @importFrom rlang .data
 #' @export
 #'
 #' @examples
+#' plot_composition("2J3K_Fall")
 
 
 plot_composition <- function(series_name,
                              data = fg_scaled_biomass,
-                             colours = col1,
+                             colours = NULL,
                              x_break_by = 2,
                              title = NULL,
                              legend_position = "bottom") {
+
+  if(is.null(colours)){
+    colours <- c(
+      "#88CCEE",  # light blue  SM BEN
+      "#44AA99",  # teal        MED BEN
+      "#117733",  # green       LG BEN
+      "#332288",  # dark blue   PISC
+      "#D55E00",  # orange      PLANKPISC
+      "#FFC125",  # mustard     PLANK FIXX
+      "#AA4499",  # purple      SHELLFISH
+      "black",    # black       TOTAL BIOMASS
+      "#0000FF"   # blue        FINFISH
+    )
+    names(colours) <- c("Small Benthivore","Medium Benthivore","Large Benthivore",
+                        "Piscivore","PlankPiscivore","Planktivores","Shellfish",
+                        "Total Biomass", "Finfish")
+  }
 
   series_labels <- c(
     "2H_Fall"    = "Div. 2H Fall",
@@ -95,3 +114,4 @@ plot_composition <- function(series_name,
     )
 }
 
+plot_composition("2J3K_Fall")
