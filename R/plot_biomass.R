@@ -194,6 +194,11 @@ plot_biomass <- function(
     fg = factor(c("Shellfish", "Finfish"), levels = names(colours)),
     label = c("Shellfish", "Finfish")
   )
+
+  # In-panel legend position: top left by default, top right when Engels included
+  legend_x     <- if (campelen_only) -Inf else Inf
+  legend_hjust <- if (campelen_only) -0.1 else 1.1
+
   # keep only labels for groups actually being plotted
   legend_labels <- dplyr::filter(legend_labels, fg %in% dat.sum$fg)
 
@@ -275,8 +280,8 @@ plot_biomass <- function(
   if (nrow(legend_labels) > 0) {
     p <- p + ggplot2::geom_text(
       data = legend_labels,
-      ggplot2::aes(x = -Inf, y = Inf, label = label, color = fg),
-      hjust = -0.1,
+      ggplot2::aes(x = legend_x, y = Inf, label = label, color = fg),
+      hjust = legend_hjust,
       vjust = seq(1.5, by = 1.5, length.out = nrow(legend_labels)),
       size = 3,
       fontface = "bold",
