@@ -262,6 +262,7 @@ plot_biomass <- function(
       x = NULL
     )+
     ggplot2::ggtitle(plot_title)+
+    ggplot2::theme_bw()+
     ggplot2::theme(
       legend.position = "none",
       axis.text.x = ggplot2::element_text(
