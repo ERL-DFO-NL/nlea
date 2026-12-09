@@ -31,9 +31,7 @@ FG_long <- dat |>
          low = "ci2.5",
          high = "ci97.5")
 
-# class(hake_recruitment_new) <- c("pacea_recruitment",
-#                                  class(hake_recruitment_new))
-
+# filter
 fg_biomass <- filter(FG_long,
                      variable == "bmass") %>%
   select(-"variable")
@@ -50,8 +48,24 @@ fg_biomass_abundance_ratio <- filter(FG_long,
                                      variable == "ba") %>%
   select(-"variable")
 
-#attr(fg_biomass, "axis_name") <-
-#  "RV index"
+# store axis labels as attributes for each df
+
+# fg_biomass
+attr(fg_biomass, "y_label") <- "RV Biomass (thousand tons)"
+attr(fg_biomass, "x_label") <- "Year"
+
+# fg_scaled_biomass
+attr(fg_scaled_biomass, "y_label") <- "RV Biomass (thousand tons)"
+attr(fg_scaled_biomass, "x_label") <- "Year"
+
+# fg_abundance
+attr(fg_abundance, "y_label") <- "RV Abundance (millions)"
+attr(fg_abundance, "x_label") <- "Year"
+
+# # fg_biomass_abundance_ratio - revisit
+# attr(fg_biomass_abundance_ratio, "y_label") <- "BA Ratio (Anomaly)"
+# attr(fg_biomass_abundance_ratio, "x_label") <- "Year"
+
 
 usethis::use_data(fg_biomass,
                   overwrite = TRUE)

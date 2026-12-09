@@ -6,7 +6,7 @@
 ##'
 ##' @param data A data frame containing biomass data with columns:
 ##'   series, gear, year, fg, value, low, high
-##' @param series_filter Character vector specifying which series to plot.
+##' @param series_name Character vector specifying which series to plot.
 ##'   Defaults to "2H_Fall".
 ##' @param min_year Minimum year to include in the plot. Defaults to 1995.
 ##' @param campelen_only Logical. If TRUE (default), filters to Campelen gear
@@ -26,8 +26,8 @@
 ##'
 ##' @examples
 ##' \dontrun{
-##'   plot_biomass_faceted(fg_biomass, series_filter = "2H_Fall")
-##'   plot_biomass_faceted(fg_biomass, series_filter = "2H_Fall", 
+##'   plot_biomass_faceted("2H_Fall")
+##'   plot_biomass_faceted("2H_Fall",
 ##'                        campelen_only = FALSE)
 ##' }
 ##'
@@ -39,11 +39,14 @@
 ##'   element_text expansion geom_vline
 ##' @export
 plot_biomass_faceted <- function(
-    data,
-    series_filter = "2H_Fall",
+    series_name,
+    data = fg_scaled_biomass,
+    fg_filter = NULL,
+    colours = NULL,
     min_year = 1995,
     campelen_only = TRUE,
-    colours = NULL) {
+    x_break_by = 2,
+    title = NULL) {
 
   if(is.null(colours)){
     colours <- c(
@@ -64,21 +67,21 @@ plot_biomass_faceted <- function(
 
   # Filter for series
   dat.facet <- data%>%
-    dplyr::filter(series %in% series_filter)%>%
+    dplyr::filter(series %in% series_name)%>%
     dplyr::mutate(
       value = value / 1000,
       low = low / 1000,
       high = high / 1000
     )%>%
     dplyr::arrange(year, series, fg)
-  
+
   # Conditionally filter for Campelen only
   # Note: Total Biomass has NA gear, so we need to allow that
   if(campelen_only){
     dat.facet <- dat.facet%>%
       dplyr::filter((gear == "Campelen" | is.na(gear)), year >= min_year)
   }
-  
+
   # Calculate Finfish as sum of all non-Shellfish, non-Total Biomass groups
   dat.fin <- dat.facet%>%
     dplyr::filter(!(fg %in% c("Shellfish", "Total Biomass")))%>%
@@ -102,7 +105,7 @@ plot_biomass_faceted <- function(
       fg = factor("Finfish", levels = names(colours)),
       gear = NA_character_
     )
-  
+
   # Combine with original data
   dat.facet <- dplyr::bind_rows(dat.facet, dat.fin)
 
@@ -113,6 +116,17 @@ plot_biomass_faceted <- function(
       fg = factor(as.character(fg), levels = names(colours)),
       facet_group = as.character(fg)
     )
+
+  # Create option to plot single fg rather than all fg facet
+  if (!is.null(fg_filter)) {
+    bad <- setdiff(fg_filter, names(colours))
+    if (length(bad) > 0) {
+      stop("Unknown functional group(s): ", paste(bad, collapse = ", "),
+           ". Choose from: ", paste(names(colours), collapse = ", "))
+    }
+    dat.base <- dat.base %>%
+      dplyr::filter(as.character(fg) %in% fg_filter)
+  }
 
   # Create combined Shellfish & Finfish panel
   dat.combined <- dat.base%>%
@@ -159,6 +173,35 @@ plot_biomass_faceted <- function(
     fg = factor(c("Shellfish", "Finfish"), levels = names(colours)),
     label = c("Shellfish", "Finfish")
   )
+  # keep only labels for groups actually being plotted
+  legend_labels <- dplyr::filter(legend_labels, fg %in% dat.sum$fg)
+
+  # Plot title "Campelen only"
+  plot_title <- if (!is.null(title)) {
+    title
+  } else {
+    paste0(
+      gsub("_", " ", series_name),
+      " - All Functional Groups",
+      if (campelen_only) " (Campelen only)" else ""
+    )
+  }
+
+  # Y axis labelled as scaled if campelen_only = FALSE, as Engels years are scaled
+  y_lab <- if (campelen_only) {
+    "RV Biomass \n(thousand tonnes)"
+  } else {
+    "RV Scaled Biomass \n(thousand tonnes)"
+  }
+
+  # Vertical line for gear change if campelen_only = FALSE
+  gear_change <- if (grepl("Fall", series_name)) {
+    1995
+  } else if (grepl("Spring", series_name)) {
+    1996
+  } else {
+    NA_real_
+  }
 
   # Create the plot
   p <- ggplot2::ggplot(dat.sum, ggplot2::aes(x = year, y = value))+
@@ -180,17 +223,6 @@ plot_biomass_faceted <- function(
     # Connect points with lines
     ggplot2::geom_line(ggplot2::aes(color = fg), alpha = 0.6, linewidth = 0.8)+
     ggplot2::geom_point(ggplot2::aes(color = fg), size = 1.6, alpha = 0.8)+
-    # In-panel legend
-    ggplot2::geom_text(
-      data = legend_labels,
-      ggplot2::aes(x = -Inf, y = Inf, label = label, color = fg),
-      hjust = -0.1,
-      vjust = rep(c(1.5, 3), length.out = nrow(legend_labels)),
-      size = 3,
-      fontface = "bold",
-      inherit.aes = FALSE,
-      show.legend = FALSE
-    )+
     # Facets
     ggplot2::facet_wrap(~ facet_group, scales = "free_y", ncol = 3)+
     # Scales and labels
@@ -205,15 +237,10 @@ plot_biomass_faceted <- function(
     ggplot2::scale_color_manual(values = colours, drop = FALSE)+
     ggplot2::scale_fill_manual(values = colours, drop = FALSE)+
     ggplot2::labs(
-      y = "RV Biomass \n(thousand tonnes)",
+      y = y_lab,
       x = NULL
     )+
-    ggplot2::ggtitle(
-      paste0(
-        gsub("_", " ", series_filter[1]),
-        " - All Functional Groups (Campelen only)"
-      )
-    )+
+    ggplot2::ggtitle(plot_title)+
     ggplot2::theme(
       legend.position = "none",
       axis.text.x = ggplot2::element_text(
@@ -222,6 +249,11 @@ plot_biomass_faceted <- function(
         hjust = 1
       )
     )
+
+  if (!campelen_only && !is.na(gear_change)) {
+    p <- p + ggplot2::geom_vline(xintercept = gear_change,
+                                 linetype = "solid", colour = "grey40", linewidth = 0.5)
+  }
 
   p
 }
