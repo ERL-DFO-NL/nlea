@@ -1,7 +1,7 @@
-##' Plot NLCI sub-indices together in a heatmap style plot.
+##' Plot NLCI sub-indices together in a heat map style plot.
 ##'
-##' Takes the nlci_sub tibble containing standardised annual sub-indices for the
-##' Newfoundland and Labrador Composite Index and plots a heatmap style plot.
+##' Takes the nlci_sub tibble containing standardized annual sub-indices for the
+##' Newfoundland and Labrador Climate Index and plots a heat map style plot.
 ##' To display square tiles for each data point, manually adjust your figure
 ##' dimensions when saving. Adapted from pacea::plot_indices().
 ##'
@@ -9,7 +9,7 @@
 ##'   and `value`. Typically the built-in `nlci_sub` dataset.
 ##' @param years numeric vector of the years to show, default is the range that
 ##'   encompasses all the indices. If some years of an index are not plotted (but
-##'   were used to create the standardised index), then the mean of the values
+##'   were used to create the standardized index), then the mean of the values
 ##'   shown in the plot for that index will obviously not be 0.
 ##' @param xlab x-axis label, default is "Year".
 ##' @param ylab y-axis label, default is "Index".
@@ -33,17 +33,19 @@
 ##'   to have a positive effect, the colours are reversed so that red is 'good'.
 ##'   An asterisk is added to the variable label in the figure to identify this.
 ##'   The numeric values shown in the figure are those of the original variable.
-##' @param text_size numeric; size of text displayed in heatmap boxes (default: 3.5)
+##' @param text_size numeric; size of text displayed in heatmap boxes (default: 1.5)
+##' @param x_break_by numeric; spacing (in years) between x-axis labels.
+##'   Default is 2.
+##' @param x_text_size numeric; size of the x-axis year labels. Default is 8.
 ##' @param digits numeric number of decimal places to show for text values
 ##' @return a ggplot object (when `return_results = FALSE`) or a list with `plot` and `results`
 ##' (when `return_results = TRUE`)
 ##' @export
-##' @author Andrew Edwards, Andrea Hilborn, Hannah Munro, and Chelsey Malayny
+##' @author Andrew Edwards, Andrea Hilborn, Hannah Munro, and Chelsea Malayny
 ##' @examples
 ##' \dontrun{
-##' plot_nlea_nlci_sub(nlci_sub)
-##' plot_nlea_nlci_sub(nlci_sub,
-##'                    flip = c("wint_nao", "air_temp"))
+##' plot(nlci_sub)
+##' plot(nlci_sub, flip = c("sea_ice", "air_temp"))
 ##' }
 plot.nlea_nlci_sub <- function(dat,
                                years = NULL,
@@ -57,8 +59,10 @@ plot.nlea_nlci_sub <- function(dat,
                                gap_size = 0.2,
                                heatmap_colours = pals::ocean.balance(20)[2:19],
                                flip = NULL,
-                               text_size = 3.5,
-                               digits = 1){
+                               text_size = 1.5,
+                               digits = 1,
+                               x_break_by = 2,
+                               x_text_size = 8) {
 
   # Prepare data: dat already contains year, variable, value columns
   combined_indices <- dat %>%
@@ -80,7 +84,7 @@ plot.nlea_nlci_sub <- function(dat,
                   !is.na(value))
 
   # Create legend label
-  legend_label <- "Standardised anomaly for each variable"
+  legend_label <- "Standardized anomaly for each variable"
 
   if(is.null(scale_limits)){
     max_abs <- max(abs(plot_data$value),
@@ -157,7 +161,7 @@ plot.nlea_nlci_sub <- function(dat,
     color_scale +
     ggplot2::scale_x_continuous(expand = c(0, 0),
                                 name = xlab,
-                                breaks = years) +
+                                breaks = seq(min(years), max(years), by = x_break_by)) +
     ggplot2::scale_y_discrete(expand = c(0, 0),
                               name = ylab,
                               limits = rev) +
@@ -191,7 +195,8 @@ plot.nlea_nlci_sub <- function(dat,
       if(angle_year_labels){
         ggplot2::theme(axis.text.x = ggplot2::element_text(angle = 45,
                                                            hjust = 1,
-                                                           vjust = 1))
+                                                           vjust = 1,
+                                                           size = x_text_size))
       } else {
         ggplot2::theme()
       }
