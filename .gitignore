@@ -5,6 +5,7 @@
 .Rhistory
 .RData
 .Ruserdata
+*.Rhistory
 
 # Temporary files
 *.tmp
