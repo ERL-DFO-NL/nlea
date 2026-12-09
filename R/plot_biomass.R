@@ -43,13 +43,13 @@
 #' @examples
 #' \dontrun{
 #'   plot_biomass("2H_Fall")
-#'   plot_biomass("2H_Fall",
-#'                        campelen_only = FALSE)
-#'   plot_biomass("2H_Fall, fg_filter = "Piscivore")
+#'   plot_biomass("2H_Fall", campelen_only = FALSE)
+#'   plot_biomass("2H_Fall", fg_filter = "Piscivore")
 #' }
 #'
 #' @importFrom dplyr filter mutate arrange group_by summarise ungroup
 #'   bind_rows
+#' @importFrom magrittr %>%
 #' @importFrom ggplot2 ggplot aes geom_ribbon geom_linerange geom_line
 #'   geom_point geom_text facet_wrap scale_x_continuous scale_y_continuous
 #'   scale_colour_manual scale_fill_manual labs ggtitle theme
