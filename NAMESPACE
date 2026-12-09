@@ -2,6 +2,7 @@
 
 S3method(plot,nlea_nlci_sub)
 export(plot_biomass_faceted)
+
 importFrom(dplyr,
   arrange,
   bind_rows,
