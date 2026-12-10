@@ -5,7 +5,13 @@
 .Rhistory
 .RData
 .Ruserdata
+*.Rhistory
 
 # Temporary files
 *.tmp
+.Rhistory
+
+#Don't commit .csv or .xlsx files in data_raw
+*.csv
+data_raw/**/*.xlsx
 .Rhistory

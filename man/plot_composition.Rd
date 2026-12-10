@@ -7,15 +7,18 @@
 plot_composition(
   series_name,
   data = fg_scaled_biomass,
-  colours = col1,
+  colours = NULL,
   x_break_by = 2,
   title = NULL,
   legend_position = "bottom"
 )
 }
 \arguments{
-\item{data}{Data frame of composition data with columns \code{series}, \code{year},
-\code{fg} and \code{prop}. Defaults to \code{composition_data}.}
+\item{series_name}{Character. A single survey series code, e.g. \code{"2J3K_Fall"}.}
+
+\item{data}{Data frame with columns \code{series}, \code{year}, \code{gear}, \code{fg} and
+\code{value}. Proportions are calculated within the function. Defaults to
+\code{fg_scaled_biomass}.}
 
 \item{colours}{Named character vector of colours, one per functional group.
 Defaults to \code{col1}.}
@@ -30,12 +33,12 @@ used where available, otherwise the raw series code.}
 Defaults to \code{"bottom"}.}
 }
 \value{
-a ggplot object.
+A ggplot object.
 }
 \description{
 Creates a stacked column plot showing the proportion of biomass made up by
 each functional group over time for one survey series.
 }
-\details{
-Plots year against a proportial biomass by fg for one series
+\examples{
+plot_composition("2J3K_Fall")
 }

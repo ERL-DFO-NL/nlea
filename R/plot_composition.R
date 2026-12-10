@@ -113,5 +113,3 @@ plot_composition <- function(series_name,
       legend.position = legend_position
     )
 }
-
-plot_composition("2J3K_Fall")
