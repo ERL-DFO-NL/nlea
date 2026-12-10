@@ -61,7 +61,7 @@ plot.nlea_nlci_sub <- function(dat,
                                digits = 1){
 
   # Prepare data: dat already contains year, variable, value columns
-  combined_indices <- dat %>%
+  combined_indices <- dat |>
     dplyr::mutate(variable = factor(variable))
 
   if(is.null(main)){
@@ -75,7 +75,7 @@ plot.nlea_nlci_sub <- function(dat,
                      na.rm = TRUE))
   }
 
-  plot_data <- combined_indices %>%
+  plot_data <- combined_indices |>
     dplyr::filter(year %in% years,
                   !is.na(value))
 
@@ -90,7 +90,7 @@ plot.nlea_nlci_sub <- function(dat,
   }
 
   # Add label column for text display
-  plot_data <- plot_data %>%
+  plot_data <- plot_data |>
     dplyr::mutate(label = format(round(value, digits),
                                  nsmall = digits))
 
@@ -101,7 +101,7 @@ plot.nlea_nlci_sub <- function(dat,
       stop("flip needs to contain only variable names from the data")
     }
 
-    plot_data <- plot_data %>%
+    plot_data <- plot_data |>
       dplyr::mutate(value = dplyr::if_else(variable %in% flip,
                                            -value,
                                            value),
@@ -112,12 +112,12 @@ plot.nlea_nlci_sub <- function(dat,
 
   # Recreate variable factor levels to preserve order after adding flip symbols
   if(!is.null(flip)){
-    new_levels <- plot_data %>%
-      dplyr::distinct(variable) %>%
-      dplyr::arrange(variable) %>%
+    new_levels <- plot_data |>
+      dplyr::distinct(variable) |>
+      dplyr::arrange(variable) |>
       dplyr::pull(variable)
 
-    plot_data <- plot_data %>%
+    plot_data <- plot_data |>
       dplyr::mutate(variable = factor(variable,
                                       levels = new_levels))
   }
@@ -128,18 +128,18 @@ plot.nlea_nlci_sub <- function(dat,
       stop("gap_after needs to be one of your variables")
     }
     # Get unique variables and assign gap groups
-    var_groups <- plot_data %>%
-      dplyr::distinct(variable) %>%
+    var_groups <- plot_data |>
+      dplyr::distinct(variable) |>
       dplyr::mutate(
         gap_group = 1 + cumsum(dplyr::lag(variable %in% gap_after,
                                           default = FALSE))
       )
 
-    plot_data_with_groups <- plot_data %>%
+    plot_data_with_groups <- plot_data |>
       dplyr::left_join(var_groups,
                        by = "variable")
   } else {
-    plot_data_with_groups <- plot_data %>%
+    plot_data_with_groups <- plot_data |>
       dplyr::mutate(gap_group = 1)
   }
 
@@ -149,7 +149,7 @@ plot.nlea_nlci_sub <- function(dat,
                                                name = legend_label)
 
   indices_plot <-
-    plot_data_with_groups %>%
+    plot_data_with_groups |>
     ggplot2::ggplot(ggplot2::aes(x = year,
                                   y = variable)) +
     ggplot2::geom_tile(ggplot2::aes(fill = value),

@@ -60,15 +60,15 @@ plot_composition <- function(series_name,
     stop("`series_name` must be a single series, e.g. plot_composition(\"2J3K_Fall\").")
   }
 
-  prepped <- data %>%
-    dplyr::filter(gear == "Campelen", year >= 1995) %>%
-    dplyr::filter(!(fg %in% c("Total Biomass", "Finfish"))) %>%
-    dplyr::group_by(series, year) %>%
+  prepped <- data |>
+    dplyr::filter(gear == "Campelen", year >= 1995) |>
+    dplyr::filter(!(fg %in% c("Total Biomass", "Finfish"))) |>
+    dplyr::group_by(series, year) |>
     dplyr::mutate(
       total_biomass = sum(value, na.rm = TRUE),
       prop = value / total_biomass
-    ) %>%
-    dplyr::ungroup() %>%
+    ) |>
+    dplyr::ungroup() |>
     dplyr::mutate(
       fg = factor(fg, levels = c("Small Benthivore", "Medium Benthivore", "Large Benthivore",
                                  "Piscivore", "PlankPiscivore", "Planktivores", "Shellfish"))
@@ -80,7 +80,7 @@ plot_composition <- function(series_name,
          paste(available, collapse = ", "))
   }
 
-  plot_data <- prepped %>% dplyr::filter(series == series_name)
+  plot_data <- prepped |> dplyr::filter(series == series_name)
 
   plot_title <- if (!is.null(title)) {
     title
