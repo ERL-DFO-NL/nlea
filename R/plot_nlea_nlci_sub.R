@@ -45,7 +45,7 @@
 ##' plot_nlea_nlci_sub(nlci_sub,
 ##'                    flip = c("wint_nao", "air_temp"))
 ##' }
-plot.nlea_nlci_sub <- function(dat,
+plot.nlea_nlci <- function(dat,
                                years = NULL,
                                main = NULL,
                                xlab = "Year",

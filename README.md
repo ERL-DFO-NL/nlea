@@ -15,12 +15,9 @@ research stock assessment.
 
 ### Goal
 
-The goal is to: 
-- place all of the data used for ecosystem summaries and
-related indices 
-- create plotting functions for quick visualizations of
-data 
-- create plotting functions for use in ecosystem summaries
+The goal is to: - place all of the data used for ecosystem summaries and
+related indices - create plotting functions for quick visualizations of
+data - create plotting functions for use in ecosystem summaries
 
 ## Installation
 
