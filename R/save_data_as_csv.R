@@ -33,6 +33,8 @@ rdata_to_csv <- function(data = fg_biomass,
   }, error = \(e)message("The following error occurred:\n", e,
                          "Please check the filename or data are correctly defined."))
 
+}
+
 rdata_to_csv <- function(data = fg_scaled_biomass,
                          filename,
                          ...) {
@@ -79,8 +81,7 @@ generate_csv <- function(folder = "data-csv",
     dir.create(folder)
   sapply(datasets, \(f){rdata_to_csv(get(f), filename = paste0(folder,"/",f,".csv"), ...)})
   return(0)
-
-}
+  }
 
 
   sapply(datasets, \(f)rdata_to_csv(f, filename = paste(folder,f,".csv",sep="/"), ...))
