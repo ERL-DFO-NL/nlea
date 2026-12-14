@@ -15,9 +15,11 @@ research stock assessment.
 
 ### Goal
 
-The goal is to: - place all of the data used for ecosystem summaries and
-related indices - create plotting functions for quick visualizations of
-data - create plotting functions for use in ecosystem summaries
+The goal is to:
+
+- place all of the data used for ecosystem summaries and related indices
+- create plotting functions for quick visualizations of data
+- create plotting functions for use in ecosystem summaries
 
 ## Installation
 
@@ -35,7 +37,6 @@ This is currently under development but here is what we have so far.
 ``` r
 library(nlea)
 library(ggplot2) #for customization
-#> Warning: package 'ggplot2' was built under R version 4.6.2
 
 # 1. Load data (e.g. Newfoundland Climate Index)
 data("nlci")
