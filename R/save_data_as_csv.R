@@ -19,7 +19,6 @@
 #'              )
 
 
-<<<<<<< HEAD
 rdata_to_csv <- function(data = fg_biomass,
                          filename,
                          ...) {
@@ -33,7 +32,7 @@ rdata_to_csv <- function(data = fg_biomass,
     readr::write_csv(data, filename)
   }, error = \(e)message("The following error occurred:\n", e,
                          "Please check the filename or data are correctly defined."))
-=======
+
 rdata_to_csv <- function(data = fg_scaled_biomass,
                          filename,
                          ...) {
@@ -50,16 +49,11 @@ rdata_to_csv <- function(data = fg_scaled_biomass,
   }, error = \(e)message("The following error occurred: ", e,
                          ". Please check the filename or data are correctly defined."))
   return()
->>>>>>> 8c6ccf9d43f0d5156bb947270acb4eab69ba4100
 
 }
 
 
 
-<<<<<<< HEAD
-=======
-
->>>>>>> 8c6ccf9d43f0d5156bb947270acb4eab69ba4100
 #' A building function that saves data as .csv files in a local folder upon installation
 #'
 #' @param folder Character. Name of the folder in which to save .csv files of internal data.frames
@@ -72,7 +66,6 @@ rdata_to_csv <- function(data = fg_scaled_biomass,
 #' @examples
 #' generate_csv()
 
-
 generate_csv <- function(folder = "data-csv",
                          ...) {
 
@@ -84,18 +77,14 @@ generate_csv <- function(folder = "data-csv",
                 )
   if(!dir.exists(folder)){
     dir.create(folder)
-  }
-<<<<<<< HEAD
   sapply(datasets, \(f){rdata_to_csv(get(f), filename = paste0(folder,"/",f,".csv"), ...)})
   return(0)
 
 }
 
 
-=======
   sapply(datasets, \(f)rdata_to_csv(f, filename = paste(folder,f,".csv",sep="/"), ...))
 
 }
 
->>>>>>> 8c6ccf9d43f0d5156bb947270acb4eab69ba4100
 generate_csv()
