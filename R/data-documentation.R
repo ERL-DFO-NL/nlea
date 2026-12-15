@@ -57,3 +57,45 @@
 #' @source \url{https://doi.org/10.20383/101.0301}
 "nlci"
 
+#' Landings for the Newfoundland Region (landings)
+#'
+#'
+#'
+#' @format An `tbl_df` object with:
+#' \describe{
+#'    \item{data}{A tibble:
+#'     \describe{
+#'       \item{NAFO}{NAFO division (character)}
+#'       \item{Year}{year (numeric)}
+#'       \item{Grouping_Name}{species group (character)}
+#'       \item{EPP_Box}{functional group (character)}
+#'       \item{fg}{functional guild (character)}
+#'       \item{Landings}{total catch weight (numeric)}
+#'   }
+#' }
+#' @docType data
+#' @name landings
+#' @author Nick Gullage
+#' @source \url{https://doi.org/10.20383/101.0301}
+"landings"
+
+#' Ratios of catches to TCI for the Newfoundland Ecosystem Production Units (TCIratios)
+#'
+#'
+#'
+#' @format An `tbl_df` object with:
+#' \describe{
+#'    \item{data}{A tibble:
+#'     \describe{
+#'       \item{Year}{year (numeric)}
+#'       \item{EPU}{ecosystem production unit (character)}
+#'       \item{Functional Group}{functional group (character)}
+#'       \item{Catch/TCI}{ratio of catch to TCI (numeric)}
+#'   }
+#' }
+#' @docType data
+#' @name TCIratios
+#' @author Nick Gullage
+#' @source \url{https://doi.org/10.20383/101.0301}
+"TCIratios"
+
