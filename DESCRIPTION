@@ -27,9 +27,8 @@ Imports:
     rlang,
     httr,
     readr,
-    xml2,
-    magrittr
-Config/roxygen2/version: 8.1.1
+    xml2
+Config/roxygen2/version: 8.1.2
 Suggests: 
     rmarkdown,
     testthat (>= 3.0.0)
