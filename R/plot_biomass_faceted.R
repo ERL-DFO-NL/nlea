@@ -66,26 +66,26 @@ plot_biomass_faceted <- function(
   }
 
   # Filter for series
-  dat.facet <- data%>%
-    dplyr::filter(series %in% series_name)%>%
+  dat.facet <- data|>
+    dplyr::filter(series %in% series_name)|>
     dplyr::mutate(
       value = value / 1000,
       low = low / 1000,
       high = high / 1000
-    )%>%
+    )|>
     dplyr::arrange(year, series, fg)
 
   # Conditionally filter for Campelen only
   # Note: Total Biomass has NA gear, so we need to allow that
   if(campelen_only){
-    dat.facet <- dat.facet%>%
+    dat.facet <- dat.facet|>
       dplyr::filter((gear == "Campelen" | is.na(gear)), year >= min_year)
   }
 
   # Calculate Finfish as sum of all non-Shellfish, non-Total Biomass groups
-  dat.fin <- dat.facet%>%
-    dplyr::filter(!(fg %in% c("Shellfish", "Total Biomass")))%>%
-    dplyr::group_by(series, year)%>%
+  dat.fin <- dat.facet|>
+    dplyr::filter(!(fg %in% c("Shellfish", "Total Biomass")))|>
+    dplyr::group_by(series, year)|>
     dplyr::summarise(
       value = {
         vals <- value
@@ -100,7 +100,7 @@ plot_biomass_faceted <- function(
         if(all(is.na(vals))) NA_real_ else sum(vals, na.rm = TRUE)
       },
       .groups = "drop"
-    )%>%
+    )|>
     dplyr::mutate(
       fg = factor("Finfish", levels = names(colours)),
       gear = NA_character_
@@ -110,8 +110,8 @@ plot_biomass_faceted <- function(
   dat.facet <- dplyr::bind_rows(dat.facet, dat.fin)
 
   # Assign each fg to its own facet group
-  dat.base <- dat.facet%>%
-    dplyr::filter(as.character(fg) %in% names(colours))%>%
+  dat.base <- dat.facet|>
+    dplyr::filter(as.character(fg) %in% names(colours))|>
     dplyr::mutate(
       fg = factor(as.character(fg), levels = names(colours)),
       facet_group = as.character(fg)
@@ -124,47 +124,47 @@ plot_biomass_faceted <- function(
       stop("Unknown functional group(s): ", paste(bad, collapse = ", "),
            ". Choose from: ", paste(names(colours), collapse = ", "))
     }
-    dat.base <- dat.base %>%
+    dat.base <- dat.base |>
       dplyr::filter(as.character(fg) %in% fg_filter)
   }
 
   # Create combined Shellfish & Finfish panel
-  dat.combined <- dat.base%>%
-    dplyr::filter(fg %in% c("Shellfish", "Finfish"))%>%
+  dat.combined <- dat.base|>
+    dplyr::filter(fg %in% c("Shellfish", "Finfish"))|>
     dplyr::mutate(facet_group = "Shellfish & Finfish")
 
   # Build facet order and combine
   facet_levels <- names(colours)
   facet_levels[facet_levels == "Finfish"] <- "Shellfish & Finfish"
 
-  dat.sum <- dplyr::bind_rows(dat.base, dat.combined)%>%
-    dplyr::mutate(facet_group = factor(facet_group, levels = facet_levels))%>%
+  dat.sum <- dplyr::bind_rows(dat.base, dat.combined)|>
+    dplyr::mutate(facet_group = factor(facet_group, levels = facet_levels))|>
     dplyr::filter(facet_group != "Finfish")
 
   # Identify year groups for consecutive vs single years
-  dat.sum <- dat.sum%>%
-    dplyr::arrange(facet_group, fg, year)%>%
-    dplyr::group_by(facet_group, fg)%>%
+  dat.sum <- dat.sum|>
+    dplyr::arrange(facet_group, fg, year)|>
+    dplyr::group_by(facet_group, fg)|>
     dplyr::mutate(
       has_data = !is.na(value),
       year_group = cumsum(
         has_data & (is.na(dplyr::lag(has_data, default = FALSE)) |
                     !dplyr::lag(has_data, default = FALSE))
       )
-    )%>%
+    )|>
     dplyr::ungroup()
 
   # Separate into ribbons (multiple years) and single-year points
-  dat.ribbon <- dat.sum%>%
-    dplyr::filter(has_data)%>%
-    dplyr::group_by(facet_group, fg, year_group)%>%
-    dplyr::filter(dplyr::n() > 1)%>%
+  dat.ribbon <- dat.sum|>
+    dplyr::filter(has_data)|>
+    dplyr::group_by(facet_group, fg, year_group)|>
+    dplyr::filter(dplyr::n() > 1)|>
     dplyr::ungroup()
 
-  dat.single <- dat.sum%>%
-    dplyr::filter(has_data)%>%
-    dplyr::group_by(facet_group, fg, year_group)%>%
-    dplyr::filter(dplyr::n() == 1)%>%
+  dat.single <- dat.sum|>
+    dplyr::filter(has_data)|>
+    dplyr::group_by(facet_group, fg, year_group)|>
+    dplyr::filter(dplyr::n() == 1)|>
     dplyr::ungroup()
 
   # In-panel legend labels for Shellfish & Finfish facet
