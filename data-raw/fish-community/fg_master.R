@@ -66,7 +66,17 @@ attr(fg_abundance, "x_label") <- "Year"
 # attr(fg_biomass_abundance_ratio, "y_label") <- "BA Ratio (Anomaly)"
 # attr(fg_biomass_abundance_ratio, "x_label") <- "Year"
 
+# create class objects
+class(fg_biomass) <- c("nlea_rv_index",
+                     class(fg_biomass))
 
+class(fg_scaled_biomass) <- c("nlea_rv_index",
+                     class(fg_scaled_biomass))
+
+class(fg_abundance) <- c("nlea_rv_index",
+                       class(fg_abundance))
+
+# create data files
 usethis::use_data(fg_biomass,
                   overwrite = TRUE)
 
