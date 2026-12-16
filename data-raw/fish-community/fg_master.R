@@ -2,9 +2,7 @@
 #  See ?FG_bmass.abund.ba for details.
 library(dplyr)
 
-FG_master <- readr::read_csv(paste0(here::here(),
-                                    "/data_raw/fg_output_CI.csv"))
-
+FG_master <- readr::read_csv("C:/Users/MALAYNYC/Documents/1_ECOSYSTEMS/RVS_Plots/2026_Spring/Output/1Data_BMAB/fg_output_CI.csv")
 # add any CI columns that don't exist yet as NA
 #dat[setdiff(ci_cols, names(dat))] <- NA_real_
 
@@ -13,10 +11,10 @@ dat <- FG_master
 dat <- dat |>
   rename(sca.bmass.ci2.5  = bmass.ci2.5,
          sca.bmass.ci97.5 = bmass.ci97.5)
-
+colnames(dat)
 # Make long
 vars    <- c("bmass", "abund", "sca.bmass","ba")
-ci_cols <- c("sca.bmass.ci2.5", "sca.bmass.ci97.5")
+ci_cols <- c("sca.bmass.ci2.5", "sca.bmass.ci97.5", "abund.ci2.5", "abund.ci97.5")
 
 FG_long <- dat |>
   select(name, gear, yr, fg, all_of(vars), all_of(ci_cols)) |>
