@@ -14,8 +14,8 @@
 #'       \item{fg}{Functional Group}
 #'       \item{variable}{Variable Name (bmass-biomass in tonnes, abund-abundance in 1000s, sca.bmass-scaled biomass in campelan units, ba-ratio of sca.bmass/abund)}
 #'       \item{value}{Index}
-#'       \item{ci2.5}{Lower 2.5% confidence interval assuming gamma distribution}
-#'       \item{ci97.5}{Upper 97.5% confidence interval assuming gamma distribution}
+#'       \item{low}{Lower 2.5 confidence interval assuming gamma distribution}
+#'       \item{high}{Upper 97.5 confidence interval assuming gamma distribution}
 #' }
 #' @docType data
 #' @author Hannah Munro
@@ -23,13 +23,13 @@
 #' @references Add this once published
 "fg_biomass"
 
-##' @rdname fg_biomass
+#' @rdname fg_biomass
 "fg_abundance"
 
-##' @rdname fg_biomass
+#' @rdname fg_biomass
 "fg_scaled_biomass"
 
-##' @rdname fg_biomass
+#' @rdname fg_biomass
 "fg_biomass_abundance_ratio"
 
 #' Newfoundland and Labrador Climate Index (ea_data)

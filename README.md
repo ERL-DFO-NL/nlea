@@ -3,9 +3,11 @@
 
 # nlea: Curated Ecosystem Data for the Newfoundland and Labrador Region
 
+<img src="man/figures/nlea_batch1.jpg" align="right" height="120"/>
+
 #### This is an experimental R package currently in development!
 
-`nlea` proves curated data sets to support an Ecosystem Approach to
+`nlea` provides curated data sets to support an Ecosystem Approach to
 Fisheries Management (EAFM) in Canada’s Newfoundland and Labrador
 Region. It contains data sets used for ecosystem summaries and related
 of oceanographic, environmental, and biological data crucial for
@@ -13,9 +15,11 @@ research stock assessment.
 
 ### Goal
 
-The goal is to: - place all of the data used for ecosystem summaries and
-related indices - create plotting functions for quick visualizations of
-data - create plotting functions for use in ecosystem summaries
+The goal is to:
+
+- place all of the data used for ecosystem summaries and related indices
+- create plotting functions for quick visualizations of data
+- create plotting functions for use in ecosystem summaries
 
 ## Installation
 
@@ -24,37 +28,6 @@ You can install the development version of `nlea` from GitHub:
 ``` r
 # install.packages("remotes")
 remotes::install_github("ERL-DFO-NL/nlea")
-#> Downloading GitHub repo ERL-DFO-NL/nlea@HEAD
-#> 
-#> ── R CMD build ─────────────────────────────────────────────────────────────────
-#>          checking for file 'C:\Users\munroh\AppData\Local\Temp\1\RtmpuUl98b\remotes861c6faf5484\ERL-DFO-NL-nlea-b47b086/DESCRIPTION' ...     checking for file 'C:\Users\munroh\AppData\Local\Temp\1\RtmpuUl98b\remotes861c6faf5484\ERL-DFO-NL-nlea-b47b086/DESCRIPTION' ...   ✔  checking for file 'C:\Users\munroh\AppData\Local\Temp\1\RtmpuUl98b\remotes861c6faf5484\ERL-DFO-NL-nlea-b47b086/DESCRIPTION' (2.3s)
-#>       ─  preparing 'nlea': (1.6s)
-#>    checking DESCRIPTION meta-information ...     checking DESCRIPTION meta-information ...   ✔  checking DESCRIPTION meta-information
-#>   Warning:     Warning: C:/Users/munroh/AppData/Local/Temp/1/Rtmp4e6ft2/Rbuild9ea016eb1349/nlea/man/fg_biomass.Rd:31: unexpected section header '\source'
-#>    Warning: C:/Users/munroh/AppData/Local/Temp/1/Rtmp4e6ft2/Rbuild9ea016eb1349/nlea/man/fg_biomass.Rd:34: unexpected section header '\usage'
-#>    Warning: C:/Users/munroh/AppData/Local/Temp/1/Rtmp4e6ft2/Rbuild9ea016eb1349/nlea/man/fg_biomass.Rd:43: unexpected section header '\description'
-#>    Warning: C:/Users/munroh/AppData/Local/Temp/1/Rtmp4e6ft2/Rbuild9ea016eb1349/nlea/man/fg_biomass.Rd:46: unexpected section header '\details'
-#>    Warning: C:/Users/munroh/AppData/Local/Temp/1/Rtmp4e6ft2/Rbuild9ea016eb1349/nlea/man/fg_biomass.Rd:49: unexpected section header '\references'
-#>    Warning: C:/Users/munroh/AppData/Local/Temp/1/Rtmp4e6ft2/Rbuild9ea016eb1349/nlea/man/fg_biomass.Rd:52: unexpected section header '\author'
-#>    Warning: C:/Users/munroh/AppData/Local/Temp/1/Rtmp4e6ft2/Rbuild9ea016eb1349/nlea/man/fg_biomass.Rd:55: unexpected section header '\keyword'
-#>    Warning: C:/Users/munroh/AppData/Local/Temp/1/Rtmp4e6ft2/Rbuild9ea016eb1349/nlea/man/fg_biomass.Rd:56: unexpected END_OF_INPUT '
-#>    '
-#>       ─  checking for LF line-endings in source and make files and shell scripts (1.6s)
-#>       ─  checking for empty or unneeded directories
-#>   Warning:     Warning: C:/Users/munroh/AppData/Local/Temp/1/Rtmp4e6ft2/Rbuild9ea016eb1349/nlea/man/fg_biomass.Rd:31: unexpected section header '\source'
-#>    Warning: C:/Users/munroh/AppData/Local/Temp/1/Rtmp4e6ft2/Rbuild9ea016eb1349/nlea/man/fg_biomass.Rd:34: unexpected section header '\usage'
-#>    Warning: C:/Users/munroh/AppData/Local/Temp/1/Rtmp4e6ft2/Rbuild9ea016eb1349/nlea/man/fg_biomass.Rd:43: unexpected section header '\description'
-#>    Warning: C:/Users/munroh/AppData/Local/Temp/1/Rtmp4e6ft2/Rbuild9ea016eb1349/nlea/man/fg_biomass.Rd:46: unexpected section header '\details'
-#>    Warning: C:/Users/munroh/AppData/Local/Temp/1/Rtmp4e6ft2/Rbuild9ea016eb1349/nlea/man/fg_biomass.Rd:49: unexpected section header '\references'
-#>    Warning: C:/Users/munroh/AppData/Local/Temp/1/Rtmp4e6ft2/Rbuild9ea016eb1349/nlea/man/fg_biomass.Rd:52: unexpected section header '\author'
-#>    Warning: C:/Users/munroh/AppData/Local/Temp/1/Rtmp4e6ft2/Rbuild9ea016eb1349/nlea/man/fg_biomass.Rd:55: unexpected section header '\keyword'
-#>    Warning: C:/Users/munroh/AppData/Local/Temp/1/Rtmp4e6ft2/Rbuild9ea016eb1349/nlea/man/fg_biomass.Rd:56: unexpected END_OF_INPUT '
-#>    '
-#>       ─  building 'nlea_0.0.0.9000.tar.gz' (549ms)
-#>      
-#> 
-#> Installing package into 'C:/Users/munroh/AppData/Local/R/win-library/4.6'
-#> (as 'lib' is unspecified)
 ```
 
 ## Quick Start
@@ -64,7 +37,6 @@ This is currently under development but here is what we have so far.
 ``` r
 library(nlea)
 library(ggplot2) #for customization
-#> Warning: package 'ggplot2' was built under R version 4.6.2
 
 # 1. Load data (e.g. Newfoundland Climate Index)
 data("nlci")

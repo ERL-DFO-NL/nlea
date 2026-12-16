@@ -18,8 +18,8 @@ An \code{tbl_df} object with:
 \item{fg}{Functional Group}
 \item{variable}{Variable Name (bmass-biomass in tonnes, abund-abundance in 1000s, sca.bmass-scaled biomass in campelan units, ba-ratio of sca.bmass/abund)}
 \item{value}{Index}
-\item{ci2.5}{Lower 2.5\% confidence interval assuming gamma distribution}
-\item{ci97.5}{Upper 97.5\% confidence interval assuming gamma distribution}
+\item{low}{Lower 2.5 confidence interval assuming gamma distribution}
+\item{high}{Upper 97.5 confidence interval assuming gamma distribution}
 }
 
 An object of class \code{tbl_df} (inherits from \code{tbl}, \code{data.frame}) with 2199 rows and 7 columns.

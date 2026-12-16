@@ -20,10 +20,12 @@ library(stringr)
 
 
 NLCI_data_raw <-
-  readr::read_csv("data_raw/NL_climate_index.csv") #df with 2 variables
+  readr::read_csv("data-raw/physical-oceanography/NL_climate_index.csv") #df with 2 variables
+
+
 
 NLCI_data_all <-
-  readr::read_csv("data_raw/NL_climate_index_all_fields_natural_signs.csv") #df with 11 variables
+  readr::read_csv("data-raw/physical-oceanography/NL_climate_index_all_fields_natural_signs.csv") #df with 11 variables
 
 #all to lower case
 
@@ -57,7 +59,7 @@ nlci_sub <- NLCI_sub
 class(nlci) <- c("nlea_nlci",
                  class(nlci))
 
-class(nlci_sub) <- c("nlea_nlci_sub",
+class(nlci_sub) <- c("nlea_nlci",
                      class(nlci_sub))
 
 usethis::use_data(nlci,

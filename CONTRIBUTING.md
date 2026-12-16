@@ -1,5 +1,5 @@
-# Contributing to marea
-> This is based on the marea contributing and will come into effect once we have a skeleton of a package.
+# Contributing to nlea
+> This is based on the nlea contributing and will come into effect once we have a skeleton of a package.
 
 ## Development Workflow
 
