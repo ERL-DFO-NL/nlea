@@ -35,26 +35,6 @@ rdata_to_csv <- function(data = fg_biomass,
 
 }
 
-rdata_to_csv <- function(data = fg_scaled_biomass,
-                         filename,
-                         ...) {
-
-  data <- data(data)
-  filters <- list(...)
-  if(!is.null(filters)){
-    sapply(names(filters), \(f)data <<- data |> dplyr::filter(get(f) == filters[[f]]))
-    data
-  }
-
-  tryCatch({
-    readr::write_csv(data(data), filename)
-  }, error = \(e)message("The following error occurred: ", e,
-                         ". Please check the filename or data are correctly defined."))
-  return()
-
-}
-
-
 
 #' A building function that saves data as .csv files in a local folder upon installation
 #'
