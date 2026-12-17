@@ -31,19 +31,19 @@ FG_long <- dat |>
 
 # filter
 fg_biomass <- filter(FG_long,
-                     variable == "bmass") %>%
+                     variable == "bmass") |>
   select(-"variable")
 
 fg_abundance <- filter(FG_long,
-                       variable == "abund") %>%
+                       variable == "abund") |>
   select(-"variable")
 
 fg_scaled_biomass <- filter(FG_long,
-                            variable == "sca.bmass") %>%
+                            variable == "sca.bmass") |>
   select(-"variable")
 
 fg_biomass_abundance_ratio <- filter(FG_long,
-                                     variable == "ba") %>%
+                                     variable == "ba") |>
   select(-"variable")
 
 # store axis labels as attributes for each df
