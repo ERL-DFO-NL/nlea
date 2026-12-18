@@ -5,6 +5,7 @@ export(plot_biomass)
 export(plot_biomass_faceted)
 export(plot_composition)
 import(ggplot2)
+import(readr, dplyr)
 importFrom(dplyr,
   arrange,
   bind_rows,

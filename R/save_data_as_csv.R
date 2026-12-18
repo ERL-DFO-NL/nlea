@@ -1,4 +1,4 @@
-#' An internal function to save NLEA data.frames as .csv files
+#' An internal function to save 'nlea' data.frames as .csv files
 #'
 #' @param data Data frame with columns `series`, `year`, `gear`, `fg` and
 #'   `value`. Proportions are calculated within the function. Defaults to
@@ -19,11 +19,10 @@
 #'              )
 
 
-rdata_to_csv <- function(data = fg_scaled_biomass,
+rdata_to_csv <- function(data,
                          filename,
                          ...) {
 
-  data <- data(data)
   filters <- list(...)
   if(!is.null(filters)){
     sapply(names(filters), \(f)data <<- data |> dplyr::filter(get(f) == filters[[f]]))
@@ -31,10 +30,9 @@ rdata_to_csv <- function(data = fg_scaled_biomass,
   }
 
   tryCatch({
-    readr::write_csv(data(data), filename)
+    readr::write_csv(data, filename)
   }, error = \(e)message("The following error occurred: ", e,
                          ". Please check the filename or data are correctly defined."))
-  return()
 
 }
 
