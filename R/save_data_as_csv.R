@@ -51,20 +51,20 @@ rdata_to_csv <- function(data = fg_biomass,
 generate_csv <- function(folder = "data-csv",
                          ...) {
 
-  datasets <- c("fg_biomass",
-                "fg_abundance",
-                "fg_scaled_biomass",
-                "fg_biomass_abundance_ratio",
-                "nlci"
-                )
+  # datasets <- c("fg_biomass",
+  #               "fg_abundance",
+  #               "fg_scaled_biomass",
+  #               "fg_biomass_abundance_ratio",
+  #               "nlci"
+  #               )
+  datasets <- list.files("data") |> sapply(\(x)gsub(pattern = ".rda", replacement = "", x))
+
   if(!dir.exists(folder)){
     dir.create(folder)
-  sapply(datasets, \(f){rdata_to_csv(get(f), filename = paste0(folder,"/",f,".csv"), ...)})
-  return(0)
   }
 
-
   sapply(datasets, \(f)rdata_to_csv(f, filename = paste(folder,f,".csv",sep="/"), ...))
+  return(".csv conversions of .rda files saved in 'data-csv'")
 
 }
 

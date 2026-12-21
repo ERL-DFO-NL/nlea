@@ -67,9 +67,9 @@
 #'     \describe{
 #'       \item{NAFO}{NAFO division (character)}
 #'       \item{Year}{year (numeric)}
-#'       \item{Grouping_Name}{species group (character)}
-#'       \item{EPP_Box}{functional group (character)}
-#'       \item{fg}{functional guild (character)}
+#'       \item{Species Group}{species group (character)}
+#'       \item{Functional Guild}{functional guild (character)}
+#'       \item{Functional Group}{functional group (character)}
 #'       \item{Landings}{total catch weight (numeric)}
 #'   }
 #' }
@@ -89,7 +89,7 @@
 #'     \describe{
 #'       \item{Year}{year (numeric)}
 #'       \item{EPU}{ecosystem production unit (character)}
-#'       \item{Functional Group}{functional group (character)}
+#'       \item{Functional Guild}{functional Guild (character)}
 #'       \item{Catch/TCI}{ratio of catch to TCI (numeric)}
 #'   }
 #' }
