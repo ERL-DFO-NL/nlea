@@ -1,7 +1,8 @@
 #' Plot a stacked bar chart time series of biomass composition by functional group
 #'
 #' Creates a stacked column plot showing the proportion of biomass made up by
-#' each functional group over time for one survey series.
+#' each fish functional group over time for one survey series, e.g. 2J3K Fall.
+#' Data is for Campelen period only (1995-present).
 #'
 #' @param series_name Character. A single survey series code, e.g. `"2J3K_Fall"`.
 #' @param data Data frame with columns `series`, `year`, `gear`, `fg` and
@@ -102,14 +103,15 @@ plot_composition <- function(series_name,
       expand = c(0, 0)
     ) +
     labs(title = plot_title, x = NULL, y = "Proportion of Biomass",
-         fill = "Functional Group", colour = "Functional Group") +
+         fill = NULL, colour = NULL) +
+    theme_bw() +
     theme(
       plot.title = element_text(size = 13, face = "bold"),
       axis.text.x = element_text(angle = 90, vjust = 0.5, hjust = 1, size = 10),
       axis.text.y = element_text(size = 10),
       axis.title = element_text(size = 12),
       legend.text = element_text(size = 10),
-      legend.title = element_text(size = 11),
+      legend.title = element_blank(),
       legend.position = legend_position
     )
 }

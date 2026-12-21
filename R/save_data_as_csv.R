@@ -1,4 +1,4 @@
-#' An internal function to save NLEA data.frames as .csv files
+#' An internal function to save 'nlea' data.frames as .csv files
 #'
 #' @param data Data frame with columns `series`, `year`, `gear`, `fg` and
 #'   `value`. Proportions are calculated within the function. Defaults to
@@ -19,7 +19,7 @@
 #'              )
 
 
-rdata_to_csv <- function(data = fg_biomass,
+rdata_to_csv <- function(data,
                          filename,
                          ...) {
 
