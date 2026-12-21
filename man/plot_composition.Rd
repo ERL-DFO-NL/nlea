@@ -37,7 +37,8 @@ A ggplot object.
 }
 \description{
 Creates a stacked column plot showing the proportion of biomass made up by
-each functional group over time for one survey series.
+each fish functional group over time for one survey series, e.g. 2J3K Fall.
+Data is for Campelen period only (1995-present).
 }
 \examples{
 plot_composition("2J3K_Fall")

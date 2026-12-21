@@ -10,12 +10,14 @@
 #'     \describe{
 #'       \item{series}{Ecosystem Production Unit and Season including 2J3KL (character)}
 #'       \item{gear}{Name of gear (numeric, 1–12)}
-#'       \item{yr}{Year)}
+#'       \item{yr}{Year}
 #'       \item{fg}{Functional Group}
-#'       \item{variable}{Variable Name (bmass-biomass in tonnes, abund-abundance in 1000s, sca.bmass-scaled biomass in campelan units, ba-ratio of sca.bmass/abund)}
+#'       \item{variable}{Variable Name (bmass-biomass in tonnes, abund-abundance in 1000s, sca.bmass-scaled biomass in Campelen units, ba-ratio of sca.bmass/abund)}
 #'       \item{value}{Index}
 #'       \item{low}{Lower 2.5 confidence interval assuming gamma distribution}
 #'       \item{high}{Upper 97.5 confidence interval assuming gamma distribution}
+#'        }
+#'    }
 #' }
 #' @docType data
 #' @author Hannah Munro

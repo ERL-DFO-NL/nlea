@@ -16,15 +16,17 @@ An \code{tbl_df} object with:
 \item{gear}{Name of gear (numeric, 1–12)}
 \item{yr}{Year)}
 \item{fg}{Functional Group}
-\item{variable}{Variable Name (bmass-biomass in tonnes, abund-abundance in 1000s, sca.bmass-scaled biomass in campelan units, ba-ratio of sca.bmass/abund)}
+\item{variable}{Variable Name (bmass-biomass in tonnes, abund-abundance in 1000s, sca.bmass-scaled biomass in Campelen units, ba-ratio of sca.bmass/abund)}
 \item{value}{Index}
 \item{low}{Lower 2.5 confidence interval assuming gamma distribution}
 \item{high}{Upper 97.5 confidence interval assuming gamma distribution}
 }
+}
+}
 
-An object of class \code{tbl_df} (inherits from \code{tbl}, \code{data.frame}) with 2199 rows and 7 columns.
+An object of class \code{nlea_rv_index} (inherits from \code{tbl_df}, \code{tbl}, \code{data.frame}) with 2199 rows and 7 columns.
 
-An object of class \code{tbl_df} (inherits from \code{tbl}, \code{data.frame}) with 2199 rows and 7 columns.
+An object of class \code{nlea_rv_index} (inherits from \code{tbl_df}, \code{tbl}, \code{data.frame}) with 2199 rows and 7 columns.
 
 An object of class \code{tbl_df} (inherits from \code{tbl}, \code{data.frame}) with 2199 rows and 7 columns.
 }
