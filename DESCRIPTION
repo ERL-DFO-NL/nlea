@@ -25,9 +25,9 @@ Imports:
     dplyr,
     ggplot2,
     rlang,
-    httr,
     readr,
-    xml2
+    pals,
+    scales
 Config/roxygen2/version: 8.1.2
 Suggests: 
     rmarkdown,
