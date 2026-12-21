@@ -1,26 +1,28 @@
-#' Functional Group Indexes (fg_biomass, fg_abundance, fg_scaled_biomass, fg_biomass_abundance_ratio)
+#' Functional group indexes
 #'
-#' Indexes of biomass, abundance, and biomass ratio at the functional group level.
+#' Indexes of biomass, abundance, scaled biomass, and the ratio of scaled
+#' biomass to abundance at the functional group level. Updated November 18,
+#' 2026, up to the Fall 2025 survey.
 #'
-#' This dataset was updated on November 18, 2026 and upto the Fall 2025 survey
-#'
-#' @format An `tbl_df` object with:
+#' @format A tibble (`tbl_df`) with the following columns:
 #' \describe{
-#'   \item{data}{A tibble with columns:
-#'     \describe{
-#'       \item{series}{Ecosystem Production Unit and Season including 2J3KL (character)}
-#'       \item{gear}{Name of gear (numeric, 1–12)}
-#'       \item{yr}{Year)}
-#'       \item{fg}{Functional Group}
-#'       \item{variable}{Variable Name (bmass-biomass in tonnes, abund-abundance in 1000s, sca.bmass-scaled biomass in campelan units, ba-ratio of sca.bmass/abund)}
-#'       \item{value}{Index}
-#'       \item{low}{Lower 2.5 confidence interval assuming gamma distribution}
-#'       \item{high}{Upper 97.5 confidence interval assuming gamma distribution}
+#'   \item{series}{Ecosystem production unit and season, including 2J3KL (character)}
+#'   \item{gear}{Name of gear (numeric, 1 to 12)}
+#'   \item{yr}{Year}
+#'   \item{fg}{Functional group}
+#'   \item{variable}{Variable name: \code{bmass} is biomass in tonnes, \code{abund}
+#'     is abundance in thousands, \code{sca.bmass} is scaled biomass in campelen
+#'     units, and \code{ba} is the ratio of scaled biomass to abundance}
+#'   \item{value}{Index}
+#'   \item{low}{Lower 2.5 percent confidence limit, assuming a gamma distribution}
+#'   \item{high}{Upper 97.5 percent confidence limit, assuming a gamma distribution}
 #' }
-#' @docType data
+#'
+#' @source Generated in \code{data-raw/fg_master.R}
 #' @author Hannah Munro
-#' @source Generated in data_raw/fg_master.R
-#' @references Add this once published
+#' @name fg_biomass
+#' @docType data
+#' @keywords datasets
 "fg_biomass"
 
 #' @rdname fg_biomass
