@@ -5,7 +5,8 @@
 \title{Plot NLCI sub-indices together in a heat map style plot.}
 \usage{
 \method{plot}{nlea_nlci}(
-  dat,
+  x,
+  ...,
   years = NULL,
   main = NULL,
   xlab = "Year",
@@ -24,7 +25,7 @@
 )
 }
 \arguments{
-\item{dat}{tibble of class \code{nlea_nlci_sub} containing columns \code{year}, \code{variable},
+\item{x}{tibble of class \code{nlea_nlci_sub} containing columns \code{year}, \code{variable},
 and \code{value}. Typically the built-in \code{nlci_sub} dataset.}
 
 \item{years}{numeric vector of the years to show, default is the range that
