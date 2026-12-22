@@ -28,6 +28,8 @@
 \item{x}{tibble of class \code{nlea_nlci_sub} containing columns \code{year}, \code{variable},
 and \code{value}. Typically the built-in \code{nlci_sub} dataset.}
 
+\item{...}{Further arguments, currently unused.}
+
 \item{years}{numeric vector of the years to show, default is the range that
 encompasses all the indices. If some years of an index are not plotted (but
 were used to create the standardized index), then the mean of the values

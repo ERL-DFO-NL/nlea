@@ -1,4 +1,5 @@
 ## Create fg_colour named vector for functional group colours
+# placing it as an internal object that can be used by muliple functions.
 
 fg_colour <- c(
   "#88CCEE",  # light blue  SM BEN
@@ -22,4 +23,4 @@ names(fg_colour) <- c("Small Benthivore",
                       "Total Biomass",
                       "Finfish")
 
-usethis::use_data(fg_colour, overwrite = TRUE)
+usethis::use_data(fg_colour, internal = TRUE,  overwrite = TRUE)

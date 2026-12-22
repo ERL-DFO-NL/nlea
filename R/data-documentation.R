@@ -8,7 +8,7 @@
 #' \describe{
 #'   \item{series}{Ecosystem production unit and season, including 2J3KL (character)}
 #'   \item{gear}{Name of gear (numeric, 1 to 12)}
-#'   \item{yr}{Year}
+#'   \item{year}{Year}
 #'   \item{fg}{Functional group}
 #'   \item{variable}{Variable name: \code{bmass} is biomass in tonnes, \code{abund}
 #'     is abundance in thousands, \code{sca.bmass} is scaled biomass in campelen
@@ -34,7 +34,7 @@
 #' @rdname fg_biomass
 "fg_biomass_abundance_ratio"
 
-#' Newfoundland and Labrador Climate Index (ea_data)
+#' Newfoundland and Labrador Climate Index
 #'
 #' The Newfoundland and Labrador (NL) climate index aims to describe the environmental conditions on the NL shelf
 #'  and in the Northwest Atlantic as a whole. It consists of annual normalized anomalies of 10 subindices with
@@ -43,7 +43,7 @@
 #'  CIL area on 3 hydrographic sections and bottom temperature on the NL shelf.
 #'  This index runs from 1951 to 2019 and will be updated annually.
 #'
-#' @format An `ea_data` object with:
+#' @format An `nlea_nlci` object with:
 #' \describe{
 #'    \item{data}{A tibble:
 #'     \describe{
@@ -58,4 +58,49 @@
 #' @author Hannah Munro
 #' @source \url{https://doi.org/10.20383/101.0301}
 "nlci"
+
+
+#' @rdname nlci
+"nlci_sub"
+
+#' CABOTS
+#'
+#' The Canadian Atlantic Bottom Observations Temperature-Salinity (CABOTS) data
+#' product is a gridded sea floor temperature and salinity data product,
+#' containing measurements in Atlantic Canada and Eastern Arctic since 1980.
+#' CABOTS consists of yearly seasonal maps (spring, summer, fall) on a 0.125
+#' longitude by 0.125 latitude grid. Values were restricted between 39-80 degrees
+#' North and 70-42 degrees West. Sea floor temperature and salinity were
+#' determined using a novel interpolation methodology which acounts for land
+#' barriers and potential time bias. Temperature and salinity measurements used
+#' to create CABOTS were taken from CASTS. Seasonal sea floor temperature and
+#' salinity measurements (original and time-adjusted) are included in 3
+#' corresponding NetCDF files. Individual yearly fields are also given in csv
+#' files. Finally, NAFO divisional statistics are given in csv files.
+#'
+#' @format An `tbl_df` object with:
+#' \describe{
+#'    \item{data}{A tibble:
+#'     \describe{
+#'       \item{year}{year (numeric)}
+#'       \item{series}{Ecosystem production unit and season, including individual divisions (character)}
+#'       \item{mean}{mean (numeric)}
+#'       \item{climitology}{climatology 1991-2020 (numeric)}
+#'       \item{sd}{standard deviation of mean (numeric)}
+#'       \item{anomaly}{noramlized anomaly (numeric)}
+#'     }
+#'   }
+#' }
+#' @docType data
+#' @name cabots_t
+#' @author Chelsea Malayny
+#' @source \url{https://doi.org/10.20383/103.0969}
+"cabots_t"
+
+
+#' @rdname cabots_t
+"cabots_s"
+
+
+
 

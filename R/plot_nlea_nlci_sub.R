@@ -7,6 +7,7 @@
 ##'
 ##' @param x tibble of class `nlea_nlci_sub` containing columns `year`, `variable`,
 ##'   and `value`. Typically the built-in `nlci_sub` dataset.
+##' @param ... Further arguments, currently unused.
 ##' @param years numeric vector of the years to show, default is the range that
 ##'   encompasses all the indices. If some years of an index are not plotted (but
 ##'   were used to create the standardized index), then the mean of the values
@@ -47,7 +48,8 @@
 ##' plot(nlci_sub)
 ##' plot(nlci_sub, flip = c("sea_ice", "air_temp"))
 ##' }
-plot.nlea_nlci <- function(x, ...,
+plot.nlea_nlci <- function(x,
+                           ...,
                                years = NULL,
                                main = NULL,
                                xlab = "Year",
@@ -64,10 +66,9 @@ plot.nlea_nlci <- function(x, ...,
                                x_break_by = 2,
                                x_text_size = 8) {
 
-  x <- dat
 
-  # Prepare data: dat already contains year, variable, value columns
-  combined_indices <- dat |>
+  # Prepare data (x): dat already contains year, variable, value columns
+  combined_indices <- x |>
     dplyr::mutate(variable = factor(variable))
 
   if(is.null(main)){

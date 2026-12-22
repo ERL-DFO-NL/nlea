@@ -12,7 +12,7 @@ A tibble (\code{tbl_df}) with the following columns:
 \describe{
 \item{series}{Ecosystem production unit and season, including 2J3KL (character)}
 \item{gear}{Name of gear (numeric, 1 to 12)}
-\item{yr}{Year}
+\item{year}{Year}
 \item{fg}{Functional group}
 \item{variable}{Variable name: \code{bmass} is biomass in tonnes, \code{abund}
 is abundance in thousands, \code{sca.bmass} is scaled biomass in campelen
