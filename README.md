@@ -84,7 +84,7 @@ plot(nlci)
 - Fishing effort layers
 - Bottom temperature (CABOTS)
 
-## What is avalible
+## What is available
 
 For early development this is the data sets and associated plotting
 functions.
