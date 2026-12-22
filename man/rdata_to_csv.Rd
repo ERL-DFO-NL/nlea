@@ -2,7 +2,7 @@
 % Please edit documentation in R/save_data_as_csv.R
 \name{rdata_to_csv}
 \alias{rdata_to_csv}
-\title{An internal function to save 'nlea' data.frames as .csv files}
+\title{Save an 'nlea' data frame as a .csv file}
 \usage{
 rdata_to_csv(data, filename, ...)
 }
@@ -11,21 +11,22 @@ rdata_to_csv(data, filename, ...)
 \code{value}. Proportions are calculated within the function. Defaults to
 \code{fg_scaled_biomass}.}
 
-\item{filename}{Character. Name of the csv file to save}
+\item{filename}{Character. Path of the .csv file to write.}
 
-\item{...}{Column names and associated values by which to filter the data before saving}
+\item{...}{Named filters applied before saving. Each name must be a column
+in \code{data}, and each value the level to keep, e.g. \code{area = "2J3K"}.}
 }
 \value{
-NULL. Saves a csv file from package data..
+\code{NULL}, invisibly. Called for its side effect of writing a .csv file.
 }
 \description{
-An internal function to save 'nlea' data.frames as .csv files
+Filters a package data frame on any number of columns, then writes the
+result to a .csv file. Internal helper used by \code{\link[=generate_csv]{generate_csv()}}.
 }
 \examples{
-df <- data("fg_biomass")
-rdata_to_csv(df, "fg_biomass.csv", subset = NULL)
-
-rdata_to_csv(df, "fg_biomass_2J3K.csv",
-             subset = ()
-             )
+\dontrun{
+rdata_to_csv(fg_biomass, "fg_biomass.csv")
+rdata_to_csv(fg_biomass, "fg_biomass_2J3K.csv", area = "2J3K")
 }
+}
+\keyword{internal}

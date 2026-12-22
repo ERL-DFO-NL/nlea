@@ -1,3 +1,9 @@
 ^nlea\.Rproj$
 ^\.Rproj\.user$
 ^LICENSE\.md$
+^CONTRIBUTING\.md$
+^README\.rmd$
+^data-raw$
+^presentations$
+^report$
+^\.github$

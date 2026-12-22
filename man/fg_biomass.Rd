@@ -6,30 +6,30 @@
 \alias{fg_abundance}
 \alias{fg_scaled_biomass}
 \alias{fg_biomass_abundance_ratio}
-\title{Functional Group Indexes (fg_biomass, fg_abundance, fg_scaled_biomass, fg_biomass_abundance_ratio)}
+\title{Functional group indexes}
 \format{
-An \code{tbl_df} object with:
+A tibble (\code{tbl_df}) with the following columns:
 \describe{
-\item{data}{A tibble with columns:
-\describe{
-\item{series}{Ecosystem Production Unit and Season including 2J3KL (character)}
-\item{gear}{Name of gear (numeric, 1–12)}
-\item{yr}{Year)}
-\item{fg}{Functional Group}
-\item{variable}{Variable Name (bmass-biomass in tonnes, abund-abundance in 1000s, sca.bmass-scaled biomass in campelan units, ba-ratio of sca.bmass/abund)}
+\item{series}{Ecosystem production unit and season, including 2J3KL (character)}
+\item{gear}{Name of gear (numeric, 1 to 12)}
+\item{year}{Year}
+\item{fg}{Functional group}
+\item{variable}{Variable name: \code{bmass} is biomass in tonnes, \code{abund}
+is abundance in thousands, \code{sca.bmass} is scaled biomass in campelen
+units, and \code{ba} is the ratio of scaled biomass to abundance}
 \item{value}{Index}
-\item{low}{Lower 2.5 confidence interval assuming gamma distribution}
-\item{high}{Upper 97.5 confidence interval assuming gamma distribution}
+\item{low}{Lower 2.5 percent confidence limit, assuming a gamma distribution}
+\item{high}{Upper 97.5 percent confidence limit, assuming a gamma distribution}
 }
 
-An object of class \code{tbl_df} (inherits from \code{tbl}, \code{data.frame}) with 2199 rows and 7 columns.
+An object of class \code{nlea_rv_index} (inherits from \code{tbl_df}, \code{tbl}, \code{data.frame}) with 2199 rows and 7 columns.
 
-An object of class \code{tbl_df} (inherits from \code{tbl}, \code{data.frame}) with 2199 rows and 7 columns.
+An object of class \code{nlea_rv_index} (inherits from \code{tbl_df}, \code{tbl}, \code{data.frame}) with 2199 rows and 7 columns.
 
 An object of class \code{tbl_df} (inherits from \code{tbl}, \code{data.frame}) with 2199 rows and 7 columns.
 }
 \source{
-Generated in data_raw/fg_master.R
+Generated in \code{data-raw/fg_master.R}
 }
 \usage{
 fg_biomass
@@ -41,13 +41,9 @@ fg_scaled_biomass
 fg_biomass_abundance_ratio
 }
 \description{
-Indexes of biomass, abundance, and biomass ratio at the functional group level.
-}
-\details{
-This dataset was updated on November 18, 2026 and upto the Fall 2025 survey
-}
-\references{
-Add this once published
+Indexes of biomass, abundance, scaled biomass, and the ratio of scaled
+biomass to abundance at the functional group level. Updated November 18,
+2026, up to the Fall 2025 survey.
 }
 \author{
 Hannah Munro

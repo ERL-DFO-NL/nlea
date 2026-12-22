@@ -101,7 +101,7 @@ plot(nlci_sub) + coord_fixed(ratio = 1.5)
 
 ```{r}
 head(fg_scaled_biomass)
-plot_biomass(data = fg_scaled_biomass,
+plot_fg(data = fg_scaled_biomass,
              series_name = "2J3K_Fall")
 ```
 
@@ -110,13 +110,13 @@ plot_composition(data = fg_scaled_biomass,
              series_name = "2J3K_Fall")
 ```
 
-These functionals can also be applied to biomass that has not been scaled between engel and campelen and crab scaled used on delury depletion factors.Currently there is no 95% confidence intervals or total biomass calculated.
+These functions can also be applied to biomass that has not been scaled between engel and campelen and crab scaled used on delury depletion factors. Currently there is no 95% confidence intervals or total biomass calculated.
 
 ```{r}
 head(fg_biomass)
-plot_biomass(data = fg_biomass,
+plot_fg(data = fg_biomass,
              series_name = "2J3K_Fall")
-plot_biomass(data = fg_biomass,
+plot_fg(data = fg_biomass,
              series_name = "2J3K_Fall")
 
 ```
@@ -125,9 +125,9 @@ Similarly this can be done for abundance.
 
 ```{r}
 head(fg_abundance)
-plot_biomass(data = fg_abundance,
+plot_fg(data = fg_abundance,
              series_name = "2J3K_Fall")
-plot_biomass(data = fg_abundance,
+plot_fg(data = fg_abundance,
              series_name = "2J3K_Fall")
 
 ```
