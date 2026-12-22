@@ -3,9 +3,10 @@
 \docType{data}
 \name{nlci}
 \alias{nlci}
-\title{Newfoundland and Labrador Climate Index (ea_data)}
+\alias{nlci_sub}
+\title{Newfoundland and Labrador Climate Index}
 \format{
-An \code{ea_data} object with:
+An \code{nlea_nlci} object with:
 \describe{
 \item{data}{A tibble:
 \describe{
@@ -15,12 +16,16 @@ An \code{ea_data} object with:
 }
 }
 }
+
+An object of class \code{nlea_nlci_sub} (inherits from \code{nlea_nlci}, \code{tbl_df}, \code{tbl}, \code{data.frame}) with 760 rows and 3 columns.
 }
 \source{
 \url{https://doi.org/10.20383/101.0301}
 }
 \usage{
 nlci
+
+nlci_sub
 }
 \description{
 The Newfoundland and Labrador (NL) climate index aims to describe the environmental conditions on the NL shelf

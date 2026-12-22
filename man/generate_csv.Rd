@@ -2,21 +2,27 @@
 % Please edit documentation in R/save_data_as_csv.R
 \name{generate_csv}
 \alias{generate_csv}
-\title{A building function that saves data as .csv files in a local folder upon installation}
+\title{Save package data frames as .csv files in a local folder}
 \usage{
 generate_csv(folder = "data-csv", ...)
 }
 \arguments{
-\item{folder}{Character. Name of the folder in which to save .csv files of internal data.frames}
+\item{folder}{Character. Name of the folder in which to save .csv files.
+Defaults to \code{"data-csv"}.}
 
-\item{...}{Column names and associated values by which to filter the data before saving}
+\item{...}{Named filters passed to \code{\link[=rdata_to_csv]{rdata_to_csv()}}, applied to every
+dataset before saving.}
 }
 \value{
-NULL. Saves a csv file from package data..
+\code{NULL}, invisibly. Called for its side effect of writing .csv files.
 }
 \description{
-A building function that saves data as .csv files in a local folder upon installation
+Writes each of the package's internal data frames to a .csv file in
+\code{folder}. The folder is created if it does not exist.
 }
 \examples{
+\dontrun{
 generate_csv()
+generate_csv("data-csv-2J3K", area = "2J3K")
+}
 }

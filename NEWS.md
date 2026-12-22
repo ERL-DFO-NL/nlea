@@ -1,3 +1,3 @@
-# nlea (development version)
+# nlea 0.0.0.9000
 
-* Working to get initial datasets into package.
+* Initial development version. Adds NLCI and functional group datasets, plotting functions, and CSV export.

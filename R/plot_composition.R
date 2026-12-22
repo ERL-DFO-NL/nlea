@@ -4,10 +4,10 @@
 #' each fish functional group over time for one survey series, e.g. 2J3K Fall.
 #' Data is for Campelen period only (1995-present).
 #'
-#' @param series_name Character. A single survey series code, e.g. `"2J3K_Fall"`.
 #' @param data Data frame with columns `series`, `year`, `gear`, `fg` and
-#'   `value`. Proportions are calculated within the function. Defaults to
+#'   `value`. Proportions are calculated within the function. Typically
 #'   `fg_scaled_biomass`.
+#' @param series_name Character. A single survey series code, e.g. `"2J3K_Fall"`.
 #' @param colours Named character vector of colours, one per functional group.
 #'   Defaults to `col1`.
 #' @param x_break_by Numeric. Spacing (in years) between x-axis breaks.
@@ -23,11 +23,11 @@
 #' @export
 #'
 #' @examples
-#' plot_composition("2J3K_Fall")
+#' plot_composition(data = fg_scaled_biomass, series_name = "2J3K_Fall")
 
 
-plot_composition <- function(series_name,
-                             data = fg_scaled_biomass,
+plot_composition <- function(data,
+                             series_name,
                              colours = NULL,
                              x_break_by = 2,
                              title = NULL,

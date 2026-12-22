@@ -2,10 +2,11 @@
 % Please edit documentation in R/plot_nlea_nlci_sub.R
 \name{plot.nlea_nlci}
 \alias{plot.nlea_nlci}
-\title{Plot NLCI sub-indices together in a heatmap style plot.}
+\title{Plot NLCI sub-indices together in a heat map style plot.}
 \usage{
 \method{plot}{nlea_nlci}(
-  dat,
+  x,
+  ...,
   years = NULL,
   main = NULL,
   xlab = "Year",
@@ -17,17 +18,21 @@
   gap_size = 0.2,
   heatmap_colours = pals::ocean.balance(20)[2:19],
   flip = NULL,
-  text_size = 3.5,
-  digits = 1
+  text_size = 1.5,
+  digits = 1,
+  x_break_by = 2,
+  x_text_size = 8
 )
 }
 \arguments{
-\item{dat}{tibble of class \code{nlea_nlci_sub} containing columns \code{year}, \code{variable},
+\item{x}{tibble of class \code{nlea_nlci_sub} containing columns \code{year}, \code{variable},
 and \code{value}. Typically the built-in \code{nlci_sub} dataset.}
+
+\item{...}{Further arguments, currently unused.}
 
 \item{years}{numeric vector of the years to show, default is the range that
 encompasses all the indices. If some years of an index are not plotted (but
-were used to create the standardised index), then the mean of the values
+were used to create the standardized index), then the mean of the values
 shown in the plot for that index will obviously not be 0.}
 
 \item{main}{title of the plot. Default describes it as an ecosystem summary plot.}
@@ -62,27 +67,31 @@ to have a positive effect, the colours are reversed so that red is 'good'.
 An asterisk is added to the variable label in the figure to identify this.
 The numeric values shown in the figure are those of the original variable.}
 
-\item{text_size}{numeric; size of text displayed in heatmap boxes (default: 3.5)}
+\item{text_size}{numeric; size of text displayed in heatmap boxes (default: 1.5)}
 
 \item{digits}{numeric number of decimal places to show for text values}
+
+\item{x_break_by}{numeric; spacing (in years) between x-axis labels.
+Default is 2.}
+
+\item{x_text_size}{numeric; size of the x-axis year labels. Default is 8.}
 }
 \value{
 a ggplot object (when \code{return_results = FALSE}) or a list with \code{plot} and \code{results}
 (when \code{return_results = TRUE})
 }
 \description{
-Takes the nlci_sub tibble containing standardised annual sub-indices for the
-Newfoundland and Labrador Composite Index and plots a heatmap style plot.
+Takes the nlci_sub tibble containing standardized annual sub-indices for the
+Newfoundland and Labrador Climate Index and plots a heat map style plot.
 To display square tiles for each data point, manually adjust your figure
 dimensions when saving. Adapted from pacea::plot_indices().
 }
 \examples{
 \dontrun{
-plot_nlea_nlci_sub(nlci_sub)
-plot_nlea_nlci_sub(nlci_sub,
-                   flip = c("wint_nao", "air_temp"))
+plot(nlci_sub)
+plot(nlci_sub, flip = c("sea_ice", "air_temp"))
 }
 }
 \author{
-Andrew Edwards, Andrea Hilborn, Hannah Munro, and Chelsey Malayny
+Andrew Edwards, Andrea Hilborn, Hannah Munro, and Chelsea Malayny
 }
