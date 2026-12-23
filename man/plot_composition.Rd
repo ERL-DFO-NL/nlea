@@ -5,8 +5,8 @@
 \title{Plot a stacked bar chart time series of biomass composition by functional group}
 \usage{
 plot_composition(
+  data,
   series_name,
-  data = fg_scaled_biomass,
   colours = NULL,
   x_break_by = 2,
   title = NULL,
@@ -14,11 +14,11 @@ plot_composition(
 )
 }
 \arguments{
-\item{series_name}{Character. A single survey series code, e.g. \code{"2J3K_Fall"}.}
-
 \item{data}{Data frame with columns \code{series}, \code{year}, \code{gear}, \code{fg} and
-\code{value}. Proportions are calculated within the function. Defaults to
+\code{value}. Proportions are calculated within the function. Typically
 \code{fg_scaled_biomass}.}
+
+\item{series_name}{Character. A single survey series code, e.g. \code{"2J3K_Fall"}.}
 
 \item{colours}{Named character vector of colours, one per functional group.
 Defaults to \code{col1}.}
@@ -41,5 +41,5 @@ each fish functional group over time for one survey series, e.g. 2J3K Fall.
 Data is for Campelen period only (1995-present).
 }
 \examples{
-plot_composition("2J3K_Fall")
+plot_composition(data = fg_scaled_biomass, series_name = "2J3K_Fall")
 }
