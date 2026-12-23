@@ -5,6 +5,10 @@
 #' data frame of the right shape (e.g. `fg_scaled_biomass`, `fg_biomass`, `fg_abundance`).
 #' Optionally includes both Engels and Campelen survey gears, or Campelen
 #' only. A single functional group can be plotted with `fg_filter`.
+#' For biomass data, `value` (and `low` / `high`, if present) are divided by
+#' 1000 before plotting (tonnes to kilotonnes). Data count as biomass if
+#' "biomass" appears in the name of the data object or in its y-axis label
+#' attribute. Other data, such as abundance, are not rescaled.
 #'
 #' @param data Data frame (required) with columns `series`, `year`, `fg` and
 #'   `value`. Optional columns: `gear` (used for Engels/Campelen handling) and
@@ -31,10 +35,6 @@
 #'   filtering if `data` has no `gear` column.
 #' @param x_break_by Numeric. Spacing (in years) between x-axis breaks.
 #'   Defaults to 2.
-#' @param divide_by Numeric. Values (and CIs) are divided by this before
-#'   plotting. Defaults to 1 (no rescaling). Use `1000` to convert tonnes to
-#'   thousand tonnes. The y-axis label attribute should describe the units
-#'   after this division.
 #' @param xlab,ylab Optional character. Axis labels. If `NULL` (default), the
 #'   label is read from the data's `"xlab"` / `"ylab"` attribute. If that is
 #'   also missing, the x label is dropped and the y label is `"Value"`.
@@ -66,7 +66,6 @@ plot_fg <- function(
     min_year = 1995,
     campelen_only = TRUE,
     x_break_by = 2,
-    divide_by = 1,
     xlab = NULL,
     ylab = NULL,
     title = NULL) {
@@ -83,6 +82,10 @@ plot_fg <- function(
          paste(missing_cols, collapse = ", "))
   }
 
+
+  # Is this biomass data? Capture the name of the data object
+  data_name <- paste(deparse(substitute(data)), collapse = " ")
+
   # Axis labels from data attributes. Read these FIRST: dplyr verbs such as
   # bind_rows() can drop attributes, so they must be captured up front.
   get_attr <- function(x, candidates) {
@@ -92,6 +95,11 @@ plot_fg <- function(
     }
     NULL
   }
+
+  data_ylab <- get_attr(data, c("ylab", "y_label", "ylabel"))
+  is_biomass <- grepl("biomass", paste(c(data_name, data_ylab), collapse = " "),
+                      ignore.case = TRUE)
+
   if (is.null(xlab)) xlab <- get_attr(data, c("xlab", "x_label", "xlabel"))
   if (is.null(ylab)) ylab <- get_attr(data, c("ylab", "y_label", "ylabel"))
   if (is.null(ylab)) ylab <- "Value"
@@ -134,14 +142,16 @@ plot_fg <- function(
   has_ci <- all(c("low", "high") %in% names(dat.facet)) &&
     any(!is.na(dat.facet$low)) && any(!is.na(dat.facet$high))
 
-  dat.facet <- dat.facet |>
-    dplyr::mutate(value = value / divide_by)
-  if (has_ci) {
+
+  # Biomass only: convert tonnes -> kilotonnes
+  if (is_biomass) {
     dat.facet <- dat.facet |>
-      dplyr::mutate(low = low / divide_by, high = high / divide_by)
+      dplyr::mutate(value = value / 1000)
+    if (has_ci) {
+      dat.facet <- dat.facet |>
+        dplyr::mutate(low = low / 1000, high = high / 1000)
+    }
   }
-  dat.facet <- dat.facet |>
-    dplyr::arrange(year, series, fg)
 
   # Conditionally filter for Campelen only
   # Note: totals have NA gear, so we need to allow that
