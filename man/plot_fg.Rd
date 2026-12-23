@@ -13,7 +13,6 @@ plot_fg(
   min_year = 1995,
   campelen_only = TRUE,
   x_break_by = 2,
-  divide_by = 1,
   xlab = NULL,
   ylab = NULL,
   title = NULL
@@ -53,11 +52,6 @@ filtering if \code{data} has no \code{gear} column.}
 \item{x_break_by}{Numeric. Spacing (in years) between x-axis breaks.
 Defaults to 2.}
 
-\item{divide_by}{Numeric. Values (and CIs) are divided by this before
-plotting. Defaults to 1 (no rescaling). Use \code{1000} to convert tonnes to
-thousand tonnes. The y-axis label attribute should describe the units
-after this division.}
-
 \item{xlab, ylab}{Optional character. Axis labels. If \code{NULL} (default), the
 label is read from the data's \code{"xlab"} / \code{"ylab"} attribute. If that is
 also missing, the x label is dropped and the y label is \code{"Value"}.}
@@ -74,6 +68,10 @@ confidence interval ribbons when the data contain them. Works with any
 data frame of the right shape (e.g. \code{fg_scaled_biomass}, \code{fg_biomass}, \code{fg_abundance}).
 Optionally includes both Engels and Campelen survey gears, or Campelen
 only. A single functional group can be plotted with \code{fg_filter}.
+For biomass data, \code{value} (and \code{low} / \code{high}, if present) are divided by
+1000 before plotting (tonnes to kilotonnes). Data count as biomass if
+"biomass" appears in the name of the data object or in its y-axis label
+attribute. Other data, such as abundance, are not rescaled.
 }
 \examples{
 \dontrun{
